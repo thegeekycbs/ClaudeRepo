@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants read and edit access to the Case Industry field (Jira KAN-4). Users still need Case access from their profile.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Industry__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Case Industry Access</label>
+</PermissionSet>

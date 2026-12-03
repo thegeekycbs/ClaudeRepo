@@ -1,0 +1,63 @@
+<template>
+    <article class="container">
+        <header class="header">
+            <h2 class="header-title">My Accounts</h2>
+        </header>
+
+        <div class="body">
+            <template lwc:if={isLoading}>
+                <div class="spinner-holder">
+                    <lightning-spinner alternative-text="Loading accounts" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={error}>
+                <div class="message message_error" role="alert">{error}</div>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="message">No accounts found.</div>
+            </template>
+
+            <template lwc:if={hasAccounts}>
+                <ul class="card-list">
+                    <template for:each={accounts} for:item="acc">
+                        <li
+                            key={acc.id}
+                            class="card"
+                            data-id={acc.id}
+                            tabindex="0"
+                            role="link"
+                            onclick={handleCardClick}
+                            onkeydown={handleCardKeydown}
+                        >
+                            <div class="card-left">
+                                <div class={acc.avatarClass} aria-hidden="true">{acc.initial}</div>
+                                <div class="details">
+                                    <div class="account-name">{acc.name}</div>
+                                    <div class="detail-line">Industry: {acc.industry}</div>
+                                    <div class="detail-line">Phone: {acc.phone}</div>
+                                </div>
+                            </div>
+                            <div class="card-right">
+                                <div class="label">Annual Revenue</div>
+                                <div class="revenue">{acc.revenue}</div>
+                                <div class="rating-row">
+                                    <span class="label">Rating</span>
+                                    <span class={acc.ratingClass}>
+                                        {acc.rating}
+                                        <template lwc:if={acc.isHot}>
+                                            <span class="hot-icon" aria-hidden="true">🔥</span>
+                                        </template>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+
+                <div class="footer">{showingText}</div>
+            </template>
+        </div>
+    </article>
+</template>

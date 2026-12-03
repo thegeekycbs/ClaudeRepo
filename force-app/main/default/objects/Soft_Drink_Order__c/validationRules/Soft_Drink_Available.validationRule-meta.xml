@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Soft_Drink_Available</fullName>
+    <active>true</active>
+    <description>Update only. Blocks an order if its Soft Drink is Expired or Quantity exceeds Quantity Left. Quantity Used rolls up all orders, so the prior quantity is added back.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        ISPICKVAL(Soft_Drink__r.Status__c, &quot;Expired&quot;),
+        Quantity__c &gt; Soft_Drink__r.Quantity_Left__c + BLANKVALUE(PRIORVALUE(Quantity__c), 0)
+    )
+)</errorConditionFormula>
+    <errorMessage>This order can&apos;t be saved: the Soft Drink is expired, or the quantity ordered is more than the quantity left.</errorMessage>
+</ValidationRule>

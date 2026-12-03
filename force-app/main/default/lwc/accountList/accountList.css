@@ -1,0 +1,159 @@
+.container {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+    background: #0176d3;
+    padding: 1.25rem 1.5rem;
+}
+
+.header-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.body {
+    position: relative;
+    padding: 1rem;
+    min-height: 4rem;
+}
+
+.spinner-holder {
+    position: relative;
+    height: 4rem;
+}
+
+.card-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover,
+.card:focus {
+    border-color: #0176d3;
+    box-shadow: 0 2px 6px rgba(1, 118, 211, 0.15);
+    outline: none;
+}
+
+.card-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.card-right {
+    flex: 0 1 12rem;
+}
+
+.avatar {
+    flex: 0 0 auto;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.avatar_blue { background: #0176d3; }
+.avatar_purple { background: #9050e9; }
+.avatar_teal { background: #06a59a; }
+.avatar_orange { background: #fe9339; }
+.avatar_pink { background: #e3066a; }
+.avatar_green { background: #2e844a; }
+
+.details {
+    min-width: 0;
+}
+
+.account-name {
+    color: #032d60;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.detail-line {
+    color: #706e6b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.label {
+    color: #706e6b;
+    font-size: 0.875rem;
+}
+
+.revenue {
+    color: #032d60;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0.125rem 0 0.5rem;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rating-value {
+    font-weight: 700;
+}
+
+.rating_hot { color: #2e844a; }
+.rating_warm { color: #fe9339; }
+.rating_cold { color: #706e6b; }
+.rating_none { color: #706e6b; font-weight: 400; }
+
+.hot-icon {
+    margin-left: 0.25rem;
+}
+
+.footer {
+    background: #eef4ff;
+    border: 1px solid #0176d3;
+    border-radius: 0.5rem;
+    color: #0176d3;
+    text-align: center;
+    padding: 0.875rem;
+    font-size: 1rem;
+}
+
+.message {
+    color: #706e6b;
+    text-align: center;
+    padding: 1rem;
+}
+
+.message_error {
+    color: #ba0517;
+}
